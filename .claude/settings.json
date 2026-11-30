@@ -1,5 +1,5 @@
 {
-  "enabledMcpjsonServers": ["angular-cli", "spartan-ui", "chrome-devtools", "figma", "figma-desktop"],
+  "enabledMcpjsonServers": ["angular-cli", "spartan-ui", "chrome-devtools"],
   "enableAllProjectMcpServers": true,
   "permissions": {
     "deny": [

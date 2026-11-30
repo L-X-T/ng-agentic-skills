@@ -20,7 +20,7 @@ assets/
 
 **Generated – never edit by hand.** `/scripts/generate-app-template.mjs` writes every file listed in `assets/template/generated-files.json` from this repository: the guidance (`AGENTS.md`, `CODING_STANDARDS.md`, `style-guide/`, the per-agent pointer files, a minimal `.claude/CLAUDE.md`) and the tool configs (ESLint, Prettier, editorconfig, TypeScript, Playwright, the pre-commit hook, `.gitignore`, `.prettierignore`, `package.json`, `angular.json`). To change one of them, change its source in the repository or the transformation in the script, then regenerate.
 
-The script strips what belongs to the workshop only – labs and chapters, the full-check script, model routing, the Figma section, the zone.js exception, server-side rendering, the table exercise – and renames the selector prefix and the project to the placeholders. Every transformation names a marker in the source:
+The script strips what belongs to the workshop only – labs and chapters, the full-check script, model routing, the zone.js exception, server-side rendering, the table exercise – and renames the selector prefix and the project to the placeholders. Every transformation names a marker in the source:
 
 - a marker that is missing stops the script with the name of the file and the marker;
 - a workshop term that survives in an output file stops it too (the list `FORBIDDEN` in the script);
