@@ -17,7 +17,8 @@ testing, and SSR transfer cache apply uniformly.
 
 For exhaustive resource API depth, defer to the canonical
 [`../angular-developer/references/resource.md`](../angular-developer/references/resource.md) (synced
-from Angular's official skill). This skill owns the project-shaped layer: wiring, service shape,
+from Angular's official skill) when that skill is installed next to this one, otherwise to the
+resource guides on angular.dev. This skill owns the project-shaped layer: wiring, service shape,
 interceptors, error UX, and SSR.
 
 ## 1. Wire HttpClient first

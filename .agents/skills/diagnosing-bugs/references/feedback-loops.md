@@ -7,7 +7,7 @@ are here for when those don't reach the bug.
 1. **Failing test** at whatever seam reaches the bug – vitest unit (`pnpm exec ng test --watch=false --include=<path>`)
    or Playwright e2e (`pnpm test:e2e` – if a `playwright.config.ts` exists; see `SKILL.md`).
 2. **`curl` / HTTP script** against the already-running dev server
-   (`http://localhost:4200`; never start `ng serve` yourself – see `AGENTS.md`).
+   (`http://localhost:4200`, the user's port – see `AGENTS.md`, "Dev server and browser").
 3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
 4. **Headless browser script** (Playwright) – drives the UI, asserts on
    DOM/console/network. For structured browser specs use the

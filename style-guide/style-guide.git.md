@@ -1,6 +1,6 @@
 # Git Style Guide
 
-Last updated on 2026-09-07.
+Last updated on 2026-11-28.
 
 This document contains guidelines for Git usage.
 
@@ -16,7 +16,7 @@ This document contains guidelines for Git usage.
 - branch names
   - `feature/short-description` (e.g. `feature/booking-filter`)
   - `fix/short-description`
-  - prefix the ticket number when there is one (`feature/1234-booking-filter`)
+  - prefix the issue number when there is one (`feature/1234-booking-filter`)
 - use [**Conventional Commits**](https://www.conventionalcommits.org/en/v1.0.0/)
 - commit message header should be `type(scope): short description`
 - commit message types
@@ -34,12 +34,16 @@ This document contains guidelines for Git usage.
   - **test**: Adding missing tests or correcting existing tests
 - commit message description can be used to include details
 - atomic but reasonable commits
+- pull requests
+  - start as a **draft**, mark ready for review when the work is done
+  - the description names the issue it closes (`Closes #1234`) and states the problem and its solution in one or two sentences
+  - while a draft, amend or fix up corrections into the commit they belong to and push with `--force-with-lease`
 - use **LF endings**, no auto conversion `auto-crlf`
 
 ## Don't
 
 - don't change branches that have been assigned to a review(er)
-- don't amend commits if there are findings in a review, the reviewer must be able to continue their review from the last commit they already reviewed; also no rebasing at this stage
+- don't amend commits if there are findings in a review, the reviewer must be able to continue their review from the last commit they already reviewed; rebase at this stage only when the branch conflicts with its target
 
 ## Resources
 

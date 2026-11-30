@@ -1,0 +1,4 @@
+# Makes this folder its own pnpm project: without this file, pnpm would adopt a `pnpm-workspace.yaml` that happens to
+# lie in a folder above the app and install there instead.
+packages:
+  - .

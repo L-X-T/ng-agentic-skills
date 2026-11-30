@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Code review changed, staged, last-commit, and merge or PR work against requirements and the repository style guide. Use when reviewing current work, staged changes, the last commit, a branch, a merge, or a pull request. For a whole-codebase style audit use ng-review-style-guide instead.
+description: Code review changed, staged, last-commit, and merge or PR work against requirements and the repository style guide. Use when reviewing current work, staged changes, the last commit, a branch, a merge, or a pull request. For a whole-codebase style audit use ng-review-style-guide instead; for a scored review by several models before a pull request use review-council.
 license: MIT
 metadata:
   upstream: obra/superpowers requesting-code-review (see references/LICENSE.txt)
@@ -99,10 +99,9 @@ not-applicable note.
 Dispatch an independent reviewer subagent (the harness's default general-purpose agent type) with
 the template at [references/code-reviewer.md](references/code-reviewer.md).
 
-A harness configuration file may override the reviewer setup – for example `.claude/CLAUDE.md`
-asks Claude Code for three reviewers on different models (Fable, Opus, Astra via Codex). When such a
-file is present, follow it: give every reviewer the same diff and template, then merge and
-deduplicate their findings before acting on them.
+This skill uses one reviewer. Several reviewers on different models, scores and review rounds
+before a pull request belong to [review-council](../review-council/SKILL.md), which hands this
+same template to every member.
 
 If subagents are unavailable, run the same template yourself as a read-only review and say that no
 independent subagent was available.

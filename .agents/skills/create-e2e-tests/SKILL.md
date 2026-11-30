@@ -17,8 +17,8 @@ Write one behavior-level e2e spec for one Angular component, on whichever of **P
 Disclose exactly one guide per run – the one for the chosen platform.
 
 **Detect the e2e platform before anything else**: look for `playwright.config.ts` or
-`cypress.config.ts`. On the workshop's teaching branches neither exists yet – the platform
-arrives later with the demo solution – while the demo branch ships Playwright (`pnpm test:e2e`).
+`cypress.config.ts`. When neither exists, no e2e platform is set up yet; a repository that ships
+Playwright runs it with `pnpm test:e2e`.
 Treat a missing platform as a real setup decision, not a side effect: get explicit user
 approval before scaffolding one.
 
@@ -70,7 +70,7 @@ _Done when_ the spec file exists with a self-test plus at least one meaningful b
 
 ### 6. Run and fix (bounded loop)
 
-Run the **one new spec** once after checking serving ownership. The AGENTS.md approval rule also applies when a builder or Playwright webServer would start the app automatically. Reuse a user-started server by default; enable managed startup only with explicit authorization. Then loop with guardrails:
+Run the **one new spec** once after checking serving ownership (`AGENTS.md`, "Dev server and browser"). The ownership rule also applies when a builder or Playwright webServer would start the app automatically: reuse the server the user runs on `http://localhost:4200` for work in the main checkout, or let managed startup serve a free port of your own; never start, restart or kill anything on the user's port without asking. Then loop with guardrails:
 
 - **Cap: ~4 fix attempts.** Green at any point → done.
 - **Spec-side fixes** (selectors, waiting/retry, route, setup): apply freely and re-run.

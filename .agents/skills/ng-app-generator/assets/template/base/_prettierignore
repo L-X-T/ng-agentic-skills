@@ -1,0 +1,10 @@
+/.angular
+/coverage
+/dist
+/node_modules
+
+# pnpm owns this file's format; prettier would fight the lockfile generator
+/pnpm-lock.yaml
+
+# Written per machine by Claude Code; not part of the repo
+/.claude/settings.local.json

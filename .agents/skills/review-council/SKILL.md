@@ -1,0 +1,97 @@
+---
+name: review-council
+description: Council review of a branch before its pull request is ready for review – three independent reviewers, ideally three different models named in the harness file, review and score the same diff in parallel; the findings are merged and verified against the code, the user decides fix or decline per finding, accepted fixes are folded into the branch, and rounds repeat until no must or should is open. Use when the user says "council", asks for a three-model or multi-model review of a branch or pull request, and as the review step of issue-to-pr. For a quick single-reviewer check of current, staged or last-commit work use code-review instead.
+license: MIT
+metadata:
+  author: Alexander Thalhammer
+  version: '1.0'
+---
+
+# Review council
+
+Three reviewers, one verdict: prepare, convene, verify, decide, fix, repeat, record. The project rules live in `CODING_STANDARDS.md` and `AGENTS.md`; point the council there, do not restate them. [code-review](../code-review/SKILL.md) is the everyday check with one reviewer; the council is the gate before a branch asks for a person's review.
+
+Placeholders: `<repo>` is the main checkout (`AGENTS.md`, "Local notes"), `<worktree>` the branch's path as `git -C <repo> worktree list` reports it, `<base>` the branch the pull request targets. Review a worktree, not the main checkout – the user may switch branches there mid-review; a branch without one gets a detached worktree first (`CODING_STANDARDS.md`, "Tooling").
+
+**Who convenes:** the reviewers are fresh agents that get the brief below and never the conversation that wrote the change. Where the harness has separate threads, a thread other than the author's convenes; a single session convenes itself and says so. The convener merges and verifies – it is not a member and gives no score.
+
+## The council
+
+The roster is the harness file's: three reviewers, each with a model, an effort level and the way it runs – a subagent, a delegated child, or a CLI in read-only mode (`.claude/CLAUDE.md`, "Reviews when requested"; `.opencode/OPENCODE.md`). Different models find different things, so three seats on three models is the point.
+
+- **No roster in the harness file:** three subagents of the session model, and the reply says that all scores come from one model.
+- **The user names other members:** use those.
+- **A member cannot be reached:** report it. Never replace it silently with another model.
+
+## 1. Prepare
+
+Fix what you already know is wrong before the council sits: open reviewer comments, failing checks, known defects. The council gets the updated code, not a list of things to rediscover.
+
+```sh
+git -C <worktree> fetch origin <base>
+BASE=$(git -C <worktree> merge-base origin/<base> HEAD)
+git -C <worktree> diff "$BASE" HEAD
+git -C <worktree> status --porcelain
+```
+
+The change is that diff; when `status` shows uncommitted changes, include them and say so. State the intent in one sentence from the issue and what is out of scope. Run the checks of `CODING_STANDARDS.md`, "Verification" first when they have not run on this diff.
+
+_Done when_ base SHA, diff command, intent and out-of-scope are written down and the checks are green on this diff.
+
+## 2. Convene
+
+Start all three members in one message so they run in parallel. All three get the same self-contained brief: the reviewer template of the code-review skill, [code-reviewer.md](../code-review/references/code-reviewer.md), filled in for the scope "Merge or PR range", plus the council's additions:
+
+- repository root, worktree path, base SHA and the exact diff command;
+- the paths of `AGENTS.md` and `CODING_STANDARDS.md`;
+- review only: no edits, no Git writes, no dev servers, no package installs, no further agents;
+- look for **defects** (bugs, broken callers, accessibility or theme regressions) and **spec fit** (does the diff do what the issue asks and nothing more);
+- severity: `must` = the intended case is wrong (the template's Critical); `should` = a real defect a user will hit within the issue's scope (Important); `nit` = everything else (Minor);
+- each finding: severity, `file:line`, the defect, a concrete failure scenario;
+- first line of the report: `SCORE: <n>/10` for the change as it stands.
+
+Do not wait idle: check each report against the code as it arrives. Do not edit files in the worktree while a member still reviews it, and never poll a member that reports back on its own.
+
+_Done when_ all three reports are in, or each missing one is named with its reason.
+
+## 3. Merge and verify
+
+Dedupe across the reports. Check every finding and its severity against the code yourself: drop what does not hold, downgrade what is out of scope. Keep a **ledger** row per surviving finding: id, severity, `file:line`, claim, found by, outcome. A member that gave no score is recorded as `no score`; never invent one.
+
+_Done when_ every reported finding is either a ledger row or dropped with a one-line reason.
+
+## 4. Decide with the user
+
+Lead with the scores and the count line ("Fable 8, Astra 7, Gemini 6 – 2 must, 3 should, 6 nits"). Show `must` and `should` only; nits are one line with their count unless the user asks for them. Walk the findings with the question tool: one finding per question, up to four questions per call, recommended option first; the options are fix, decline, explain more. Ask even when this skill runs inside another one – the council is where the user is pulled in. With no `must` and no `should` there is nothing to decide: report the scores and the nit count and go on to step 7.
+
+_Done when_ every `must` and `should` row has the user's decision, or there is none.
+
+## 5. Fix
+
+The accepted findings go to whoever wrote the change – the same session, or the author's thread. Smallest fix; prefer deleting or narrowing over adding guards. While the pull request is a draft or not yet opened, fold each fix into the commit it belongs to (`git commit --fixup <commit>` plus `git rebase --autosquash`, no extra commits); once it is ready for review, a fix gets its own commit (`CODING_STANDARDS.md`, "Pull requests"). Re-run the checks.
+
+_Done when_ every accepted row is `fixed`, the checks are green and `git -C <worktree> status --porcelain` is empty.
+
+## 6. Next round
+
+A fresh review after fixes is a new round. Start one only when a fix changed behaviour code; comment, doc and format-only fixes and declined findings need none. The same three members get the first brief plus the ledger (`fixed` / `declined: <reason>`) and the diff since the last round; they check the changed code and the open ids only, and score again. New findings go through steps 3 to 5.
+
+Stop when no member has an open `must` or `should`. At most three rounds: after that, show both sides of what is still disputed in two or three lines each and let the user decide. Fight scope growth – a round must not grow the diff beyond what the issue needs; decline the extras with a reason and list them as follow-ups.
+
+_Done when_ the last round left no open `must` or `should`, or the user has decided the disputed ones.
+
+## 7. Record
+
+Write the ledger outside the repository, to `~/.local/state/review-council/<repository>/<branch with / as ->.md` (create the folders): date, branch, head SHA, diff fingerprint, the scores per member and round, and the ledger with outcomes. The fingerprint, which the closing check of [issue-to-pr](../issue-to-pr/SKILL.md) and [pr-babysitter](../pr-babysitter/SKILL.md) compare later:
+
+```sh
+git -C <worktree> diff "$(git -C <worktree> merge-base origin/<base> HEAD)" HEAD | git patch-id --stable | cut -d' ' -f1
+```
+
+The scores go into the ledger and the reply, never into the pull request description. The council authorises no push and no change to the pull request on its own.
+
+_Done when_ the file exists and its head SHA equals `git -C <worktree> rev-parse HEAD`.
+
+## Reply
+
+The score table (one row per member, one column per round), the count line, then the fixed and the declined findings with one line each, then anything still open.

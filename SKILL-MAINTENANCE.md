@@ -56,7 +56,7 @@ adoption and intentional differences remain documented. Digests identify local s
 upstream authenticity.
 
 Before an upstream refresh, record the exact upstream commit, inspect the diff, preserve the adaptations
-listed in 02-SKILLS.md, review scripts and tool permissions, and repeat the evaluation cases. Update the
+listed in 05-INSTRUCTIONS-AND-SKILLS.md, review scripts and tool permissions, and repeat the evaluation cases. Update the
 local digest after review. Preserve licenses and attribution. A scanner result supplements that review;
 it does not prove a skill is safe.
 

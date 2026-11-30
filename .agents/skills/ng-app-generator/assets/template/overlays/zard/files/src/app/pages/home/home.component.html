@@ -1,0 +1,17 @@
+<h1 class="tplprefix-home__heading">{{ title }}</h1>
+
+<section z-card>
+  <div z-card-header>
+    <!-- a plain heading: the card title of the library renders its text without heading semantics -->
+    <h2 class="tplprefix-home__card-title">It works</h2>
+    <p z-card-description zDescription="This is the starter screen. Replace it with the first screen of the app."></p>
+  </div>
+
+  <div z-card-content>
+    Count: <strong data-testid="count">{{ count() }}</strong>
+  </div>
+
+  <div z-card-footer>
+    <button z-button type="button" (click)="onCountUp()">Count up</button>
+  </div>
+</section>

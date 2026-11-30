@@ -15,7 +15,7 @@ and field state. Signal Forms are public API in Angular v22 (imported from `@ang
 
 For exhaustive API depth, read the angular-developer skill's canonical reference at
 [../angular-developer/references/signal-forms.md](../angular-developer/references/signal-forms.md)
-(vendored from Angular's official skill and corrected locally to the stable v22 API – see the local adaptations in `02-SKILLS.md` before re-syncing it). The references below are the project-shaped fast path.
+(vendored from Angular's official skill and corrected locally to the stable v22 API). Every link to it in this skill and its references needs that skill installed next to this one; without it, use the [Signal Forms guide](https://angular.dev/guide/forms/signals/overview) on angular.dev. The references below are the project-shaped fast path.
 
 ## End-to-end example
 

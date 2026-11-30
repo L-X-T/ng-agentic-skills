@@ -17,8 +17,8 @@ relevant guide at once?
 
 The style guide is the law here. The guides under [`style-guide/`](../../../style-guide/style-guide.md)
 are the **sole source of truth** – read them, judge against them, cite them. Do not invent rules
-from general Angular knowledge; if a rule isn't in the guide (or in `AGENTS.md`), it isn't a
-finding. `AGENTS.md` and the project guides override any generic example in this skill.
+from general Angular knowledge; if a rule isn't in the guide (or in `CODING_STANDARDS.md`), it isn't a
+finding. `CODING_STANDARDS.md` and the project guides override any generic example in this skill.
 
 The audit is the default and is **read-only**. Fixing is opt-in, one finding at a time, after you
 approve it.
@@ -27,7 +27,7 @@ approve it.
 
 | Severity        | Means                                          | Maps to                                                        |
 | :-------------- | :--------------------------------------------- | :------------------------------------------------------------- |
-| 🔴 **Must**     | A violation – fix it                           | the guide's **"Must do" / "Don't"** and `AGENTS.md` hard rules |
+| 🔴 **Must**     | A violation – fix it                           | the guide's **"Must do" / "Don't"** and coding-standards rules |
 | 🟡 **Should**   | A strong recommendation – fix unless justified | the guide's **"Should do"**                                    |
 | 🔵 **Advisory** | An opportunity to consider                     | softer "prefer" / "consider" wording                           |
 
@@ -133,7 +133,7 @@ request), the chat summary carries the same per-severity counts, every finding c
 ### 6. Drill in & fix on approval
 
 Only after the user picks a finding. Fix in **small, verified, single-purpose batches** – one
-coherent kind of change per batch – honoring `AGENTS.md`: minimal diffs, no opportunistic refactors,
+coherent kind of change per batch – honoring `CODING_STANDARDS.md`: minimal diffs, no opportunistic refactors,
 preserve existing comments and user edits, re-read each file immediately before editing.
 
 After every batch run non-mutating verification and don't proceed until green:
@@ -157,7 +157,7 @@ evidence – and the working tree is left for the user to stage and commit.
   fix. The audit's only write is the report artifact at `reports/ng-review-style-guide/current.md`.
 - **No big-bang rewrite.** Small, reviewable, single-purpose batches – never a sweeping codebase
   conformance edit.
-- **Minimal diffs.** Change only what the finding requires. No "while I'm here" cleanups (`AGENTS.md`).
+- **Minimal diffs.** Change only what the finding requires. No "while I'm here" cleanups (`CODING_STANDARDS.md`).
 - **Preserve meaning.** Keep existing comments, documented workarounds, and user edits intact.
 - **Treat the agent like a junior.** "Done" means the diff was read by a human, not that the agent
   said so.

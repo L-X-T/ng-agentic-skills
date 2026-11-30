@@ -222,7 +222,7 @@ pnpm exec cypress run --spec "cypress/e2e/select.cy.ts"
 pnpm exec cypress open
 ```
 
-Prefer the server the user already has running on `http://localhost:4200`. Starting one counts as starting a dev server: ask for explicit approval first (per `AGENTS.md`), and only then use `start-server-and-test` for a one-shot run that boots the app, waits, runs, and tears down:
+Prefer the server the user already has running on `http://localhost:4200`. That port is the user's (`AGENTS.md`, "Dev server and browser"): when nothing answers there, ask before starting it, or serve a free port of your own. `start-server-and-test` gives a one-shot run that boots the app, waits, runs, and tears down:
 
 ```bash
 pnpm exec start-server-and-test "ng serve" http://localhost:4200 "cypress run --spec cypress/e2e/select.cy.ts"

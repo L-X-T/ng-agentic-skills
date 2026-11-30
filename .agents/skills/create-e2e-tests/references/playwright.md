@@ -29,7 +29,7 @@ pnpm create playwright
 
 ### `playwright.config.ts`
 
-Point `baseURL` at the user-started server. Configure managed `webServer` startup only after explicit authorization. Use the dev server locally and a production build in CI – the prod build catches production-only bugs the dev server hides.
+Point `baseURL` at the running app. Managed `webServer` startup is an explicit opt-in and serves the port of the base URL: a free port of your own needs no approval, the user's `http://localhost:4200` does (`AGENTS.md`, "Dev server and browser"). Use the dev server locally and a production build in CI – the prod build catches production-only bugs the dev server hides.
 
 ```ts
 import { defineConfig, devices } from '@playwright/test';
@@ -58,7 +58,7 @@ export default defineConfig({
 });
 ```
 
-The opt-in flag is an explicit serving decision; the agent must not set it to bypass the project’s approval rule. Check the actual scripts and URL. In CI, configure the approved server command for the built application and pin any serving dependency. In an Nx workspace, use the installed Nx integration and retain the same ownership rule.
+The opt-in flag is an explicit serving decision; the agent must not set it to start anything on the user’s port without asking. Check the actual scripts and URL. In CI, configure the approved server command for the built application and pin any serving dependency. In an Nx workspace, use the installed Nx integration and retain the same ownership rule.
 
 ## File layout and naming
 
@@ -225,7 +225,7 @@ test('has no accessibility violations', async ({ page }) => {
 
 ## Running
 
-Use the commands resolved in [SKILL step 2](../SKILL.md#2-resolve-the-projects-commands). Use the running app unless managed startup was explicitly authorized.
+Use the commands resolved in [SKILL step 2](../SKILL.md#2-resolve-the-projects-commands). Use the running app, or managed startup on a free port of your own.
 
 ```bash
 # Nx

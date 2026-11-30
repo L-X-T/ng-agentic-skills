@@ -1,0 +1,16 @@
+{
+  "title": "ng-components",
+  "docs": "https://designsystem.angular.st",
+  "status": "verified",
+  "dependencies": {
+    "@agentic-software/ng-components": "^0.1.0",
+    "@angular/cdk": "22.2.1",
+    "ng-primitives": "~0.132.0"
+  },
+  "devDependencies": {},
+  "styles": ["src/styles.scss"],
+  "afterInstall": [],
+  "generated": [],
+  "lintIgnores": [],
+  "leftBehind": []
+}

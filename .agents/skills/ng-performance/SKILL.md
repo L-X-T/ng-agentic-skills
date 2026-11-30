@@ -189,7 +189,7 @@ nodes on every change:
 @for (flight of flights(); track flight.id) { … } @empty { No flights found. }
 ```
 
-Native control flow (`@for`/`@if`/`@switch`) is faster than `*ngFor`/`*ngIf` and is mandated by AGENTS.md; migrate legacy code with `ng generate @angular/core:control-flow`.
+Native control flow (`@for`/`@if`/`@switch`) is faster than `*ngFor`/`*ngIf` and is mandated by the style guide; migrate legacy code with `ng generate @angular/core:control-flow`.
 
 **Avoid huge component trees (100+).** Render on demand: paginate, or use the CDK
 `<cdk-virtual-scroll-viewport>` so only visible rows are in the DOM.

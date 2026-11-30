@@ -9,7 +9,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "angular-developer/SKILL.md"
   },
   {
@@ -22,7 +22,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "skills/brainstorming/SKILL.md"
   },
   {
@@ -31,11 +31,11 @@
     "license": "MIT (obra/superpowers LICENSE, vendored as references/LICENSE.txt)",
     "upstreamRevision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
     "revisionNote": "Reviewed upstream baseline on 2026-09-08; original vendoring revision remains unknown. Adopted isolated reviewer context and the no-further-delegation guard; retained local scopes, Angular/style-guide passes, and authorization rules.",
-    "localSha256": "235d23d6a1af7f397befb518ef21646035028e67a1fe83278c9ded984eaca99a",
+    "localSha256": "c84a537fa432c8fad33bf7a16fbb81fb7b984b9bb195d7ce4d412f2524b122ec",
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "skills/requesting-code-review/SKILL.md"
   },
   {
@@ -44,11 +44,11 @@
     "license": "MIT (mattpocock/skills LICENSE, vendored as references/LICENSE.txt)",
     "upstreamRevision": "3cca18b368ae95cdbdebbff572ccafa662551015",
     "revisionNote": "Reviewed upstream baseline on 2026-09-08; original vendoring revision remains unknown. Adopted redaction and human-in-the-loop credential guidance in the entrypoint; retained the stack-specific loops, post-mortem, and existing script unchanged.",
-    "localSha256": "33cd483a41eadee730f0311497c842909ee159028e691d52cce2629af10e9926",
+    "localSha256": "508fc597a572dd6eccd370e13f2772fc1a01824343b69f42fd414137f458e257",
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "skills/engineering/diagnosing-bugs/SKILL.md"
   },
   {
@@ -61,7 +61,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "skills/productivity/grill-me/SKILL.md"
   },
   {
@@ -74,7 +74,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "skills/spartan/SKILL.md"
   },
   {
@@ -83,11 +83,11 @@
     "license": "MIT (obra/superpowers LICENSE, vendored as references/LICENSE.txt)",
     "upstreamRevision": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
     "revisionNote": "Reviewed upstream baseline on 2026-09-08; original vendoring revision remains unknown. Adopted writing-good-tests.md with typed, scenario-specific fixtures and local evaluation routing; retained older mocking examples, characterization guidance, framework-skill delegation, and user-code preservation.",
-    "localSha256": "e33d08bec3cb89e6389ccf205458d4e79ff732c17936836625113f7cd56dcc1f",
+    "localSha256": "933ae4e45a64516d151df03b6a7d3fa10c9acd9afeeb08c5e510beb5458036fb",
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "skills/test-driven-development/SKILL.md"
   },
   {
@@ -100,7 +100,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 02-SKILLS.md local adaptations.",
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
     "upstreamPath": "pstack/skills/unslop/SKILL.md"
   },
   {
@@ -114,7 +114,7 @@
     "lastInspection": "2026-09-08",
     "validation": "Structural and local scenario review; self-run plan fixture passed; live browser and independent host evaluations not completed. See SKILL-MAINTENANCE.md.",
     "dependencies": "Existing project instructions and verification tools; no new runtime dependency.",
-    "adaptations": "See 02-SKILLS.md local adaptations."
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations."
   },
   {
     "skill": "ng-verify-feature",
@@ -127,7 +127,7 @@
     "lastInspection": "2026-09-08",
     "validation": "Structural and local scenario review; self-run plan fixture passed; live browser and independent host evaluations not completed. See SKILL-MAINTENANCE.md.",
     "dependencies": "Existing project instructions and verification tools; no new runtime dependency.",
-    "adaptations": "See 02-SKILLS.md local adaptations."
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations."
   },
   {
     "skill": "frontend-design",
@@ -140,6 +140,6 @@
     "lastInspection": "2026-09-08",
     "validation": "Upstream instructions inspected and license preserved. Fresh-session behavioral evaluation not performed.",
     "dependencies": "No runtime dependency bundled; use the project stack and permitted browser tools.",
-    "adaptations": "See 02-SKILLS.md local adaptations."
+    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations."
   }
 ]

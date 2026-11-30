@@ -18,7 +18,7 @@ rules win over anything here.
 
 ## 1. Detect the setup – gate before writing
 
-Per `AGENTS.md`: **if no Vitest setup is found, do not write or modify `.spec.ts` files.** Confirm at
+Per `CODING_STANDARDS.md`: **if no Vitest setup is found, do not write or modify `.spec.ts` files.** Confirm at
 least one of:
 
 - `angular.json` `test` target uses `@angular/build:unit-test` (runner defaults to `vitest`), or
@@ -120,7 +120,7 @@ Writing a custom harness, and a spartan-ng example: [`references/harnesses.md`](
 
 These align with the anti-patterns catalogue in
 [`test-driven-development/references/testing-anti-patterns.md`](../test-driven-development/references/testing-anti-patterns.md) –
-read it there; for when/order discipline see [`test-driven-development`](../test-driven-development/SKILL.md).
+read it there when that skill is installed; for when/order discipline see [`test-driven-development`](../test-driven-development/SKILL.md).
 
 ## 8. Verify loop
 
@@ -135,7 +135,7 @@ _Done when_ the spec went red→green and the full suite is green.
 
 ## Checklist
 
-- [ ] Vitest setup confirmed (else refused per `AGENTS.md`)
+- [ ] Vitest setup confirmed (else refused per `CODING_STANDARDS.md`)
 - [ ] `provideZonelessChangeDetection()` in providers; inputs via `setInput`
 - [ ] Signals asserted through public reads; Vitest fake timers used for timer-dependent behavior and restored
 - [ ] HTTP mocked with `provideHttpClientTesting`; `httpTesting.verify()` in `afterEach`

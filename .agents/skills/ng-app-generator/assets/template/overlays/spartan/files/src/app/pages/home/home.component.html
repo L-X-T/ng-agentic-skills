@@ -1,0 +1,16 @@
+<h1 class="tplprefix-home__heading">{{ title }}</h1>
+
+<section hlmCard>
+  <div hlmCardHeader>
+    <h2 hlmCardTitle>It works</h2>
+    <p hlmCardDescription>This is the starter screen. Replace it with the first screen of the app.</p>
+  </div>
+
+  <div hlmCardContent>
+    Count: <strong data-testid="count">{{ count() }}</strong>
+  </div>
+
+  <div hlmCardFooter>
+    <button hlmBtn type="button" (click)="onCountUp()">Count up</button>
+  </div>
+</section>

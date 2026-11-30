@@ -19,7 +19,7 @@ is the map of what to adopt and why, and the manual changes the schematics don't
 - Data binding with **`input`**, **`output`**, and **`model`**; signal **queries**; the
   **resource** API for async reads.
 
-**Replace every lifecycle hook**
+**Classify lifecycle responsibilities before replacing them**
 
 | Old                              | Modern replacement                                                           |
 | :------------------------------- | :--------------------------------------------------------------------------- |
@@ -28,6 +28,12 @@ is the map of what to adopt and why, and the manual changes the schematics don't
 | `ngOnChanges` reacting to inputs | `computed()` derived from signal `input()`, or `effect()`                    |
 | `ngAfterViewInit` DOM work       | `afterNextRender()` / `afterEveryRender()` / `afterRenderEffect()`           |
 | any empty hook                   | delete it (`@angular-eslint/no-empty-lifecycle-method` – better none at all) |
+
+Signal decorator migrations and lifecycle replacement are one unit of work when the old component
+uses lifecycle hooks for input or view timing. Do not keep `@Input()` because `ngOnChanges` was hard
+to convert, and do not keep `@ViewChild` because `ngAfterViewInit` was hard to convert. Migrate the
+decorator, then migrate the reaction to `computed()`, `effect()`, or render hooks in the same
+checkpoint.
 
 **Change detection & state**
 
@@ -82,7 +88,6 @@ Turn these on so the linter enforces modern Angular (the agent needs the explici
 **TypeScript (`*.ts`)**
 
 - `@angular-eslint/no-empty-lifecycle-method` – better no lifecycle method at all
-- `@angular-eslint/prefer-on-push-component-change-detection`
 - `@angular-eslint/prefer-output-readonly`
 - `@angular-eslint/prefer-signals`
 - `@angular-eslint/prefer-standalone`

@@ -1,0 +1,29 @@
+{
+  "always": [
+    "ng-accessibility",
+    "ng-data-access",
+    "ng-forms",
+    "ng-migrate",
+    "ng-performance",
+    "ng-prototype",
+    "ng-refactor",
+    "ng-review-architecture",
+    "ng-review-style-guide",
+    "ng-security",
+    "ng-signal-store",
+    "ng-styling",
+    "ng-testing",
+    "ng-verify-feature",
+    "code-review",
+    "create-e2e-tests",
+    "diagnosing-bugs",
+    "implement-plan",
+    "handover",
+    "issue-to-pr",
+    "review-council",
+    "pr-babysitter"
+  ],
+  "designSystems": {
+    "spartan": ["spartan"]
+  }
+}

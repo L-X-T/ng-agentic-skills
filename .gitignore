@@ -39,6 +39,9 @@ testem.log
 /typings
 __screenshots__/
 
+# Personal agent notes, one file per person (see AGENTS.md)
+AGENTS.local.md
+
 # System files
 .DS_Store
 Thumbs.db

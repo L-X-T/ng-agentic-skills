@@ -66,8 +66,7 @@ page – notably **view transitions** and **View Encapsulation** – prefer `[an
   (`::view-transition-old/new`, `view-transition-name`) **must live in global styles**, since
   encapsulation would scope it away. `[deck]` `[angular.dev]`
 - **Design systems & frameworks** – **detect the Tailwind v4 setup first**: look for
-  `src/tailwind.scss`, `.postcssrc.json`, and oklch tokens in `src/styles.scss` (the workshop's
-  teaching branches don't have it yet; the demo branch does). While it's absent, treat Tailwind
+  `src/tailwind.scss`, `.postcssrc.json`, and oklch tokens in `src/styles.scss`. While it's absent, treat Tailwind
   as to-be-configured and report adoption as the opportunity; once wired, **audit the existing
   usage**: check `@layer` order and the token-vs-utility split (design
   decisions live in CSS custom properties; utilities carry layout/spacing), and flag utilities that
@@ -169,10 +168,10 @@ encapsulation, or flattening selectors can change what renders.
 
 ## Setup this skill assumes
 
-The workshop's quality frame should already be in place (see [Lab 01](../../../labs/01-setup.html)):
-**Prettier** + **ESLint**, an **`AGENTS.md`** with the project rules, the project's
+The quality frame should already be in place (the workshop repository sets it up in Labs 04 and 05a, `labs/04-verification-layer.html` and `labs/05a-instructions.html`):
+**Prettier** + **ESLint**, **`CODING_STANDARDS.md`** and **`AGENTS.md`** with the project rules, the project's
 [`style-guide/`](../../../style-guide/style-guide.md), the **Angular MCP** for current docs, and
-per-tool secret-deny rules (`.claude/settings.json`, `.codex/config.toml`). **Stylelint is optional** – if absent, the skill reports it as a 🔵 advisory rather
+per-tool secret-deny rules (for example `.claude/settings.json`, `.codex/config.toml`). **Stylelint is optional** – if absent, the skill reports it as a 🔵 advisory rather
 than relying on it.
 
 ## Pairs with
@@ -212,4 +211,4 @@ project's style guide, and the official Angular style guide. MIT-licensed.
 
 ## Verification contract
 
-Use the repository VERIFICATION.md when present. Run checks independently on the final files so a known-red baseline cannot suppress later results. Autofix and formatting writes belong to implementation; reverify after them. Compare exact baseline diagnostics and run the relevant behavior tests explicitly.
+Use the repository's `VERIFICATION.md` when present, otherwise the checks of `CODING_STANDARDS.md`, "Verification". Run checks independently on the final files so a known-red baseline cannot suppress later results. Autofix and formatting writes belong to implementation; reverify after them. Compare exact baseline diagnostics and run the relevant behavior tests explicitly.

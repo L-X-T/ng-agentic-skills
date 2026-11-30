@@ -1,0 +1,63 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# Personal agent notes, one file per person (see AGENTS.md)
+AGENTS.local.md
+
+# System files
+.DS_Store
+Thumbs.db
+.junie/memory
+
+# Agent-local settings, written per machine by Claude Code
+.claude/settings.local.json
+
+# Skill run artifacts (ng-review-style-guide reports, brainstorming visual companion state)
+/reports
+.superpowers/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# design-system:start
+# design-system:end

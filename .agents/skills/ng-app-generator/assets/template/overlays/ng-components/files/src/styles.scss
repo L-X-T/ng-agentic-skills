@@ -1,0 +1,10 @@
+// The design system's stylesheet: tokens, palettes and the styles of its directive-only components.
+@use '@agentic-software/ng-components/styles' as ngc-styles;
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}

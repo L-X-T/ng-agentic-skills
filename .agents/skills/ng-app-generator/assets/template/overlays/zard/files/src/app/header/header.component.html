@@ -1,0 +1,7 @@
+<header class="tplprefix-header">
+  <a class="tplprefix-header__title" routerLink="/">{{ title }}</a>
+
+  <button z-button type="button" zSize="sm" zType="outline" [attr.aria-pressed]="isDark()" (click)="onToggleDarkMode()">
+    Dark mode
+  </button>
+</header>

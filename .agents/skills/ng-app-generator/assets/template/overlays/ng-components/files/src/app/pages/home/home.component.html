@@ -1,0 +1,16 @@
+<h1 class="tplprefix-home__heading">{{ title }}</h1>
+
+<ngc-card>
+  <div ngc-card-header>
+    <h2 ngc-card-title>It works</h2>
+    <p ngc-card-description>This is the starter screen. Replace it with the first screen of the app.</p>
+  </div>
+
+  <div ngc-card-content>
+    Count: <strong data-testid="count">{{ count() }}</strong>
+  </div>
+
+  <div ngc-card-footer>
+    <button ngc-button type="button" (click)="onCountUp()">Count up</button>
+  </div>
+</ngc-card>

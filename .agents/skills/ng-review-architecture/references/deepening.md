@@ -4,7 +4,7 @@ How to deepen a cluster of shallow modules safely, given its dependencies. Assum
 
 ## Dependency categories
 
-When assessing a candidate for deepening, classify its dependencies. The category determines how the deepened module can be verified across its seam. In this workspace, do not create or modify `.spec.ts` files unless `AGENTS.md` changes or the user explicitly asks for tests.
+When assessing a candidate for deepening, classify its dependencies. The category determines how the deepened module can be verified across its seam. In this workspace, do not create or modify `.spec.ts` files unless `CODING_STANDARDS.md` changes or the user explicitly asks for tests.
 
 ### 1. In-process
 

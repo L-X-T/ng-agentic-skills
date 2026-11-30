@@ -10,7 +10,7 @@ schematics are delegated to [ng-migrate](../../ng-migrate/SKILL.md).
 > then states scope (which file, which context, desired output) and the check (ESLint-clean,
 > tests pass). Run it in two beats: **(1) plan and ask clarifying questions, then (2) implement.**
 > Never let an agent jump straight to a rewrite. Climb the prompting progression instead – simple
-> prompt, interactive (propose, confirm, act), grilling (see [grill-me](../../grill-me/SKILL.md)).
+> prompt, interactive (propose, confirm, act), grilling (see [grill-me](../../grill-me/SKILL.md) when it is installed).
 
 ---
 
@@ -99,7 +99,7 @@ component.
   `constructor`; use `takeUntilDestroyed()` for manual subscriptions; use `effect()`,
   `afterNextRender()`, `afterEveryRender()`, `afterRenderEffect()` instead of
   `ngAfterViewInit` / `ngOnChanges`.
-- **OnPush + zoneless.** Switch change detection to `OnPush`.
+- **OnPush + zoneless.** Delete any explicit `changeDetection` setting (the `Eager` pin) so the v22 default, OnPush, applies.
 - **Reactivity.** `computed()` for derived state (replace manually-synced fields and many
   `BehaviorSubject`s); `input` / `output` / `model` for data binding; `SignalStore` only if you
   genuinely need shared state; Signal Forms via [ng-forms](../../ng-forms/SKILL.md).
@@ -107,7 +107,7 @@ component.
 Full mapping and rule-by-rule notes: [modern-angular.md](modern-angular.md).
 
 **Exit check:** chosen migrations applied (each gauntlet-green + checkpointed); no replaceable
-lifecycle hooks remain; component is OnPush.
+lifecycle hooks remain; the component carries no explicit `changeDetection` (default OnPush).
 
 ---
 
@@ -159,7 +159,7 @@ template; each diff gauntlet-green + checkpointed.
 **Checklist**
 
 - Reads top-to-bottom; one clear responsibility; canonical member order.
-- No `any`; small named functions; no file > ~400 LoC; OnPush; no leftover lifecycle hooks.
+- No `any`; small named functions; no file > ~400 LoC; OnPush; no unexplained lifecycle or synchronization logic.
 - Comments and domain logic intact; tests green **and still meaningful** (not asserting internals).
 - Each change delivered a real gain – **less complexity, clearer responsibility, or modern**.
 

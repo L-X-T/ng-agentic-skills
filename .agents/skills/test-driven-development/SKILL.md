@@ -33,7 +33,7 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
-**Test-setup gate (portability):** This repo has Vitest wired up for unit tests (`pnpm test --watch=false`), so TDD applies at the unit level. For e2e, **check for a `playwright.config.ts` before driving anything with an e2e spec**: on the workshop's teaching branches Playwright arrives later (with the demo solution), so if the config is absent, treat Playwright as to-be-configured; if it is present, `pnpm test:e2e` is your e2e loop. Per `AGENTS.md`, when a project has _no_ Vitest setup, do not write or modify `.spec.ts` files; likewise skip Playwright specs where no Playwright setup exists. No test harness, no TDD loop – raise that with your human partner first.
+**Test-setup gate (portability):** This repo has Vitest wired up for unit tests (`pnpm test --watch=false`), so TDD applies at the unit level. For e2e, **check for a `playwright.config.ts` before driving anything with an e2e spec**: on the workshop's teaching branches Playwright arrives later (with the demo solution), so if the config is absent, treat Playwright as to-be-configured; if it is present, `pnpm test:e2e` is your e2e loop. Per `CODING_STANDARDS.md`, when a project has _no_ Vitest setup, do not write or modify `.spec.ts` files; likewise skip Playwright specs where no Playwright setup exists. No test harness, no TDD loop – raise that with your human partner first.
 
 ## Existing behavior and user-owned code
 

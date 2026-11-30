@@ -15,7 +15,7 @@ Every component you write follows these (and the style guides in [SKILL.md](../S
 - Use Signal Forms for new prototype forms; follow the project style guide and [ng-forms](../../ng-forms/SKILL.md).
 - Host bindings and listeners go in the `host` object, never `@HostBinding` / `@HostListener`.
 - Import the app's real components when one fits; only hand-roll UI for the thing being prototyped. Keep local SCSS to layout and composition, follow `style-guide/style-guide.scss.md`, and use the app's existing design tokens/variables – don't hardcode colours, spacing, or radii a token already covers.
-- Include realistic states: selected, disabled, invalid, loading, empty, and error where relevant. Keep accessibility intact (AGENTS.md: AXE + WCAG AA).
+- Include realistic states: selected, disabled, invalid, loading, empty, and error where relevant. Keep accessibility intact (a11y style guide: AXE + WCAG AA).
 - Do not create or modify `.spec.ts` files.
 
 ## Two sub-shapes – strongly prefer sub-shape A
@@ -125,8 +125,8 @@ Surface the URL and the `?variant=` keys. The user flips through whenever they g
 ### 6. Verify
 
 - `pnpm lint` (`ng lint`), and `pnpm build` (`ng build`) if the prototype is wired into the build.
-- Reuse the running dev server: `curl -s -o /dev/null -w '%{http_code}' http://localhost:4200` returning `200` means it is up. If nothing answers, ask for approval before running `pnpm start`; never start a second server on a busy port. Open the route, flip through every variant, inspect the rendered UI, and check the console for errors.
-- Confirm accessibility from semantic markup, labels, focus order, and contrast (AGENTS.md: AXE + WCAG AA).
+- Reuse the running dev server: `curl -s -o /dev/null -w '%{http_code}' http://localhost:4200` returning `200` means it is up. If nothing answers, ask before running `pnpm start` there – the port is the user's – or serve a free port of your own; never start a second server on a busy port. Open the route, flip through every variant, inspect the rendered UI, and check the console for errors.
+- Confirm accessibility from semantic markup, labels, focus order, and contrast (a11y style guide: AXE + WCAG AA).
 - Do not write or run Playwright / e2e tests.
 
 If verification can't run, report the exact reason and the commands still needed.

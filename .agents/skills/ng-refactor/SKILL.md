@@ -57,6 +57,9 @@ These hold for **every** step. They are what separate a safe refactoring from "A
   refactors must not change behavior – only structure, names, and types.
 - **Plan first, then implement** (the interactive prompting level: the agent proposes, you confirm, then it acts): in Step 1
   produce a plan and ask clarifying questions _before_ touching code.
+- **Approved modernization scope is binding.** If the plan says to migrate inputs, outputs,
+  queries, lifecycle hooks, or OnPush, do not leave the old pattern behind and call the phase
+  complete. Fix forward, or stop and report the exact blocker.
 - **Git discipline.** Start from a clean working tree; checkpoint after each step. **Never**
   stage, commit, or push on the user's behalf – surface the diff and let them commit.
 
@@ -73,10 +76,18 @@ Resolve concrete commands from `package.json` scripts (this workspace: `pnpm bui
 checklist: it enforces `max-lines: 400`, `complexity` (≤ 20 in TS – the ≤ 10 figure is the
 template `cyclomatic-complexity` rule), `explicit-function-return-type`, `sort-imports`,
 `prefer-const`, and the Angular best-practice rules (`prefer-signals`, `prefer-standalone`,
-`prefer-on-push-component-change-detection`, `prefer-control-flow`, `prefer-self-closing-tags`, …).
+`prefer-control-flow`, `prefer-self-closing-tags`, …).
 `@typescript-eslint/no-explicit-any` is only **warn**-level in `eslint.config.js`, so lint stays
 green with `any` left in – treat remaining `any` as a manual check, not something the gauntlet
 catches. A step that is "done" but red is not done.
+
+## Choose the scope and dependency order
+
+For a timed session, agree one behavior-preserving change that can reach review. Use the small
+booking-summary exercise when the repository has it; the workshop's legacy table is its advanced continuation.
+Characterize behavior first. Bring boundary typing forward when modernization needs it.
+Classify derivation, user action and imperative synchronization before choosing computed, linkedSignal,
+an event handler, effect or a render callback. Reducing hook count or lines alone is not the gain.
 
 ## Workflow
 
@@ -123,15 +134,30 @@ move setup into field initializers / the `constructor`, use `takeUntilDestroyed(
 subscriptions, and reach for `effect()` / `afterNextRender()` / `afterEveryRender()` /
 `afterRenderEffect()` instead of `ngAfterViewInit` / `ngOnChanges`.
 
-Rely on the **default OnPush + zoneless** (v22+: drop explicit `changeDetection:` settings and any Zone.js remnants), prefer `computed()` over manually-maintained derived state and
+- **Treat signal inputs and signal queries as paired with lifecycle work.** If `@Input()` fields
+  feed `ngOnChanges`, migrate the input and the reaction together. If `@ViewChild` or
+  `@ViewChildren` feeds `ngAfterViewInit` or imperative widget calls, migrate the query and the
+  render-hook/effect together. Do not revert the schematic and proceed unless the user explicitly
+  de-scopes that migration.
+
+Rely on the **default OnPush** (v22+: drop explicit `changeDetection:` settings). Zoneless is the v22 default too, but removing Zone.js remnants is a workspace-wide change: do it only when the user chose it as part of the task, never as a side effect of a component-scoped refactoring. Prefer `computed()` over manually-maintained derived state and
 signal-based binding (`input`/`output`/`model`); `SignalStore` only if you truly need it (gate and
 patterns in [ng-signal-store](../ng-signal-store/SKILL.md)), Signal Forms via
 [ng-forms](../ng-forms/SKILL.md).
 
+After each modernization checkpoint, search the approved scope for the pattern that checkpoint
+targeted. At the end of Step 4, run the full residual-pattern search: `@Input`, `@Output`,
+`@ViewChild`, `@ViewChildren`, `@ContentChild`, `@ContentChildren`, `@HostListener`,
+`@HostBinding`, constructor parameter injection, `ngOnInit`, `ngOnChanges`, `ngAfterViewInit`,
+`ngOnDestroy`, `*ngIf`, `*ngFor`, `*ngSwitch`, `ngClass`, `ngStyle`, and explicit
+`changeDetection` settings. Every remaining hit must be either migrated or recorded as an explicit,
+user-approved exception.
+
 Mapping table and rule-by-rule guidance: [references/modern-angular.md](references/modern-angular.md).
 
 _Done when_ the chosen migrations are applied (each gauntlet-green and checkpointed), no
-lifecycle hooks remain that signals/render hooks can replace, and the component carries no explicit `changeDetection` (default OnPush).
+lifecycle hooks remain that signals/render hooks can replace, the residual-pattern search has no
+unapproved hits, and the component carries no explicit `changeDetection` (default OnPush).
 
 ### 5. Type (Typisierung)
 
@@ -172,10 +198,10 @@ written down.
 
 ## Setup this skill assumes
 
-The workshop's guardrails make AI refactoring reproducible – they should already be in place
-(see [Lab 01](../../../labs/01-setup.html)): **Prettier** + **ESLint** (the shared quality
-frame), an **`AGENTS.md`** with the project's rules, the **Angular MCP** for current docs, and
-per-tool secret-deny rules (`.claude/settings.json`, `.codex/config.toml`) so the agent never reads what it shouldn't. If they're missing, set them up
+The guardrails that make AI refactoring reproducible should already be in place – the workshop
+repository sets them up in Labs 02, 04 and 05a (`labs/02-harness.html`, `labs/04-verification-layer.html`, `labs/05a-instructions.html`): **Prettier** + **ESLint** (the shared quality
+frame), **`CODING_STANDARDS.md`** and **`AGENTS.md`** with the project's rules, the **Angular MCP** for current docs, and
+per-tool secret-deny rules (for example `.claude/settings.json`, `.codex/config.toml`) so the agent never reads what it shouldn't. If they're missing, set them up
 first – the gauntlet and the linter-as-checklist depend on them.
 
 ## Pairs with
@@ -190,4 +216,4 @@ first – the gauntlet and the linter-as-checklist depend on them.
 
 ## Verification contract
 
-Use the repository VERIFICATION.md when present. Run checks independently on the final files so a known-red baseline cannot suppress later results. Autofix and formatting writes belong to implementation; reverify after them. Compare exact baseline diagnostics and run the relevant behavior tests explicitly.
+Use the repository's `VERIFICATION.md` when present, otherwise the checks of `CODING_STANDARDS.md`, "Verification". Run checks independently on the final files so a known-red baseline cannot suppress later results. Autofix and formatting writes belong to implementation; reverify after them. Compare exact baseline diagnostics and run the relevant behavior tests explicitly.

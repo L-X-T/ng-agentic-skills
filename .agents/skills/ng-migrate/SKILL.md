@@ -144,4 +144,4 @@ For migrations that run automatically on a version bump (`ng update`, e.g. `chan
 
 ## Verification contract
 
-Use the repository VERIFICATION.md when present. Run checks independently on the final files so a known-red baseline cannot suppress later results. Autofix and formatting writes belong to implementation; reverify after them. Compare exact baseline diagnostics and run the relevant behavior tests explicitly.
+Use the repository's `VERIFICATION.md` when present, otherwise the checks of `CODING_STANDARDS.md`, "Verification". Run checks independently on the final files so a known-red baseline cannot suppress later results. Autofix and formatting writes belong to implementation; reverify after them. Compare exact baseline diagnostics and run the relevant behavior tests explicitly.

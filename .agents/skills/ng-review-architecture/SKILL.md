@@ -20,7 +20,7 @@ This review is _informed_ by the project's own domain model: a `CONTEXT.md` glos
 
 ## 1. Explore
 
-Read first – these and `AGENTS.md` override any generic example here:
+Read first – these and `CODING_STANDARDS.md` override any generic example here:
 
 - The project domain glossary (`CONTEXT.md`) and any ADRs touching the area under review.
 - `style-guide/style-guide.md`, then the specific guides for the code being judged (`style-guide/style-guide.ts.md`, `style-guide/style-guide.html.md`, `style-guide/style-guide.scss.md`).
@@ -55,7 +55,7 @@ Once the user picks a finding, walk the design tree with them – constraints, d
 - **Naming a module or domain after a concept not in `CONTEXT.md`?** Add the term (create `CONTEXT.md` lazily if absent) – format below.
 - **Sharpening a fuzzy term mid-conversation?** Update `CONTEXT.md` right there.
 - **User rejects a finding with a load-bearing reason a future reviewer would need?** Offer to record an ADR so the next review doesn't re-suggest it (format below). Skip ephemeral reasons ("not worth it right now") and self-evident ones.
-- **Exploring alternative interfaces for a deepened module?** See [references/interface-design.md](references/interface-design.md). Classify the module's dependencies and pick a verification strategy with [references/deepening.md](references/deepening.md). Per `AGENTS.md`, tests are written deliberately: when a drill-down needs a verification spec and a test setup exists, write it via [ng-testing](../ng-testing/SKILL.md) or [create-e2e-tests](../create-e2e-tests/SKILL.md); never scaffold specs as filler.
+- **Exploring alternative interfaces for a deepened module?** See [references/interface-design.md](references/interface-design.md). Classify the module's dependencies and pick a verification strategy with [references/deepening.md](references/deepening.md). Per `CODING_STANDARDS.md`, tests are written deliberately: when a drill-down needs a verification spec and a test setup exists, write it via [ng-testing](../ng-testing/SKILL.md) or [create-e2e-tests](../create-e2e-tests/SKILL.md); never scaffold specs as filler.
 
 ### CONTEXT.md entry format
 

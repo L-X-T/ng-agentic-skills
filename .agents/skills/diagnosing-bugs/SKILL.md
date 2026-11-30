@@ -40,11 +40,11 @@ Reach for these first, in roughly this order:
    [`ng-testing`](../ng-testing/SKILL.md) for the how.
 2. **Failing Playwright e2e spec** – for bugs that only show in a real browser.
    Check for a `playwright.config.ts` first: if it exists, `pnpm test:e2e` is
-   this loop; if not (the workshop's teaching branches gain Playwright later),
+   this loop; if not,
    scaffold via [`create-e2e-tests`](../create-e2e-tests/SKILL.md) if you need it.
 3. **`curl` against the already-running dev server** at `http://localhost:4200`.
-   Per `AGENTS.md`, never start `ng serve` yourself – use the server the user has
-   running, and only ask for approval if nothing answers on the port.
+   Per `AGENTS.md`, `http://localhost:4200` is the user's – use the server they have
+   running there; if nothing answers, ask before starting it or serve a free port of your own.
 4. **`git bisect run`** when the bug appeared between two known-good/bad commits –
    wrap any of the above loops as the bisect predicate.
 
@@ -137,7 +137,7 @@ If you cannot state the prediction, the hypothesis is a vibe – discard or shar
 **Show the ranked list to the user before testing.** They often have domain
 knowledge that re-ranks instantly ("we just deployed a change to #3"), or know
 hypotheses they've already ruled out – a cheap checkpoint, big time saver. If you
-want to be pushed on the ranking, run the [`grill-me`](../grill-me/SKILL.md) skill.
+want to be pushed on the ranking, run the [`grill-me`](../grill-me/SKILL.md) skill when it is installed.
 Don't block on it – proceed with your ranking if the user is AFK.
 
 ## Phase 4 – Instrument
@@ -161,8 +161,8 @@ DevTools trace), then bisect. Measure first, fix second.
 ## Phase 5 – Fix + regression test
 
 Write the regression test **before the fix** – but only if there is a **correct
-seam** for it. Follow the red-green discipline in
-[`test-driven-development`](../test-driven-development/SKILL.md): use
+seam** for it. Follow the red-green discipline of
+[`test-driven-development`](../test-driven-development/SKILL.md), when that skill is installed: use
 [`ng-testing`](../ng-testing/SKILL.md) for a unit seam,
 [`create-e2e-tests`](../create-e2e-tests/SKILL.md) for a browser seam.
 
@@ -178,7 +178,7 @@ If a correct seam exists:
 
 1. Turn the minimised repro into a failing test at that seam.
 2. Watch it fail.
-3. Apply the fix – keep it local per `AGENTS.md`; no opportunistic refactors.
+3. Apply the fix – keep it local per `CODING_STANDARDS.md`; no opportunistic refactors.
 4. Watch it pass.
 5. Re-run the Phase 1 loop against the original (un-minimised) scenario.
 
@@ -190,7 +190,7 @@ Required before declaring done:
 - [ ] Regression test passes (or absence of seam is documented)
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes/harnesses deleted (or moved to a clearly-marked debug location)
-- [ ] Lint and the relevant tests pass (`AGENTS.md`)
+- [ ] Lint and the relevant tests pass (`CODING_STANDARDS.md`)
 
 Then **surface the diff and the root cause to the user – they commit, never you**
 (repo hard rule: no staging or committing on the agent's own initiative). State the
