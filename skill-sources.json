@@ -9,7 +9,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "angular-developer/SKILL.md"
   },
   {
@@ -22,7 +22,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "skills/brainstorming/SKILL.md"
   },
   {
@@ -35,7 +35,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "skills/requesting-code-review/SKILL.md"
   },
   {
@@ -48,7 +48,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "skills/engineering/diagnosing-bugs/SKILL.md"
   },
   {
@@ -61,7 +61,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "skills/productivity/grill-me/SKILL.md"
   },
   {
@@ -74,7 +74,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "skills/spartan/SKILL.md"
   },
   {
@@ -87,7 +87,7 @@
     "lastInspection": "2026-09-08",
     "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
     "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
+    "adaptations": "See SKILLS.md local adaptations.",
     "upstreamPath": "skills/test-driven-development/SKILL.md"
   },
   {
@@ -101,7 +101,7 @@
     "lastInspection": "2026-09-08",
     "validation": "Structural and local scenario review; self-run plan fixture passed; live browser and independent host evaluations not completed. See SKILL-MAINTENANCE.md.",
     "dependencies": "Existing project instructions and verification tools; no new runtime dependency.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations."
+    "adaptations": "See SKILLS.md local adaptations."
   },
   {
     "skill": "ng-verify-feature",
@@ -114,7 +114,7 @@
     "lastInspection": "2026-09-08",
     "validation": "Structural and local scenario review; self-run plan fixture passed; live browser and independent host evaluations not completed. See SKILL-MAINTENANCE.md.",
     "dependencies": "Existing project instructions and verification tools; no new runtime dependency.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations."
+    "adaptations": "See SKILLS.md local adaptations."
   },
   {
     "skill": "frontend-design",
@@ -127,6 +127,6 @@
     "lastInspection": "2026-09-08",
     "validation": "Upstream instructions inspected and license preserved. Fresh-session behavioral evaluation not performed.",
     "dependencies": "No runtime dependency bundled; use the project stack and permitted browser tools.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations."
+    "adaptations": "See SKILLS.md local adaptations."
   }
 ]

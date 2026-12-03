@@ -1,6 +1,6 @@
 ---
 name: update-skills-directory
-description: Audit .agents/skills so every skill has valid frontmatter, a lean SKILL.md, flat support folders, and a root 05-INSTRUCTIONS-AND-SKILLS.md link. Use when the user adds, renames, removes, or restructures a skill, or asks to update the skills index/directory. Do not use it to create per-skill README files.
+description: Audit .agents/skills so every skill has valid frontmatter, a lean SKILL.md, flat support folders, and a root SKILLS.md link. Use when the user adds, renames, removes, or restructures a skill, or asks to update the skills index/directory. Do not use it to create per-skill README files.
 license: MIT
 metadata:
   author: Alexander Thalhammer
@@ -10,14 +10,14 @@ metadata:
 # Update skills directory
 
 Keep `.agents/skills/` aligned with agent-skill best practices: one `SKILL.md` per skill, optional
-flat `references/`, `scripts/`, or `assets/` folders, and a repo-root `05-INSTRUCTIONS-AND-SKILLS.md` index. Skill
+flat `references/`, `scripts/`, or `assets/` folders, and a repo-root `SKILLS.md` index. Skill
 folders are agent artifacts, so do not create per-skill `README.md` files.
 
 ## Process
 
 ### 1. Enumerate
 
-List every immediate subfolder of `.agents/skills/` and read `05-INSTRUCTIONS-AND-SKILLS.md` if it exists.
+List every immediate subfolder of `.agents/skills/` and read `SKILLS.md` if it exists.
 
 _Done when_ every skill folder and every current index entry is accounted for.
 
@@ -47,7 +47,7 @@ _Done when_ each skill has pass/fail notes for structure, frontmatter, disclosur
 
 ### 3. Audit the root index
 
-Confirm `05-INSTRUCTIONS-AND-SKILLS.md` links every skill's `SKILL.md`, contains no stale skill entries, and records
+Confirm `SKILLS.md` links every skill's `SKILL.md`, contains no stale skill entries, and records
 third-party origins in the index rather than in per-skill docs.
 
 _Done when_ the index is one-to-one with the skill folders present.
@@ -68,7 +68,7 @@ With approval, make the smallest correction that restores the structure:
 - Move bulky support material into `references/`, `scripts/`, or `assets/`.
 - Update `SKILL.md` pointers to use relative paths with forward slashes.
 - Remove per-skill `README.md` files after preserving any still-useful origin or catalogue text in
-  `05-INSTRUCTIONS-AND-SKILLS.md`.
+  `SKILLS.md`.
 - Add missing index rows and remove stale rows.
 - Replace em dashes, package-manager commands, and watch-mode test commands with the house form.
 - Refresh `localSha256` for every third-party skill whose files changed.
@@ -86,4 +86,4 @@ _Done when_ every skill passes the audit and all local links resolve.
 - [ ] No em dashes, `npm`/`npx`/`yarn` commands, watch-mode test commands, or ungated dev-server starts.
 - [ ] `skill-sources.json` digests match the third-party skill folders.
 - [ ] No per-skill `README.md` files remain.
-- [ ] `05-INSTRUCTIONS-AND-SKILLS.md` links every skill and no stale skill entries remain.
+- [ ] `SKILLS.md` links every skill and no stale skill entries remain.

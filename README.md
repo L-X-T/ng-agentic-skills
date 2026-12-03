@@ -13,7 +13,7 @@ Companion repo for the talk **AGENTS.md Is Not Enough: Build Skills, Don't Downl
 
 [Slides](https://speakerdeck.com/lx_t/agents-dot-md-is-not-enough-build-skills-dont-download-them) ·
 [Blog post](https://www.angulararchitects.io/blog/ae-skills-for-angular/) ·
-[Full skill directory](05-INSTRUCTIONS-AND-SKILLS.md#skills) ·
+[Full skill directory](SKILLS.md#skills) ·
 [Skill maintenance](SKILL-MAINTENANCE.md)
 
 ## The skills
@@ -23,7 +23,7 @@ Skills live under `.agents/skills/`. Each skill is a folder with a `SKILL.md` pl
 **custom** skills authored here (MIT-licensed) and **third-party** skills adapted from public sources
 with their origins and local adaptations recorded in `skill-sources.json`.
 
-See [`05-INSTRUCTIONS-AND-SKILLS.md`](05-INSTRUCTIONS-AND-SKILLS.md#skills) for the full directory –
+See [`SKILLS.md`](SKILLS.md#skills) for the full directory –
 every skill with a one-line description, grouped into custom and third-party – and
 [`SKILL-MAINTENANCE.md`](SKILL-MAINTENANCE.md) for how skills are added, updated and retired.
 
@@ -61,6 +61,6 @@ Two things to keep in mind when adopting these instructions:
 - The skills come from the tip of the [ng-agentic](https://github.com/L-X-T/ng-agentic) workshop, the base files from its `instructions-skills` checkpoint.
 - Left out: the labs, the chapter guides 1 to 4 and 6 to 8, and the workshop's verification contract (`VERIFICATION.md`, `pnpm workshop:check`).
 - `CODING_STANDARDS.md` drops the full-check bullet, and the lab mention in `AGENTS.md` links to the workshop.
-- Four links in `05-INSTRUCTIONS-AND-SKILLS.md` point to the workshop on GitHub, because their targets are not in this repo.
-- `02-SKILLS.md` is only a pointer to the catalogue, so old links keep working.
+- Four links in `SKILLS.md` point to the workshop on GitHub, because their targets are not in this repo.
+- `SKILLS.md` is the workshop's chapter `05-INSTRUCTIONS-AND-SKILLS.md` under a plain name.
 - The app template of `ng-app-generator` is generated in ng-agentic by scripts that are not part of this repo – here it is a copy, do not edit it by hand.

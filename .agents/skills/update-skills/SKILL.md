@@ -15,7 +15,7 @@ Use the user's request to choose the branch:
   is sufficient; ask only about an unresolved choice that would change intended behavior.
 
 Default to the repository's vendored skills, not global skills or installed plugins. Read
-`skill-sources.json`, the local adaptations in `05-INSTRUCTIONS-AND-SKILLS.md`, and the upstream-ledger section of
+`skill-sources.json`, the local adaptations in `SKILLS.md`, and the upstream-ledger section of
 `SKILL-MAINTENANCE.md` at the repository root. For explicitly requested skills outside the ledger,
 look for source metadata and installation records; do not infer an origin from a matching name.
 
@@ -70,7 +70,7 @@ unchanged and unverified skills, the inspection date, and limits caused by unkno
 For **Update**, explain the selected changes, then apply the smallest relevant edits:
 
 1. Read the applicable project style guides and the selected local files immediately before each edit.
-2. Preserve the adaptations documented in `05-INSTRUCTIONS-AND-SKILLS.md`, user edits, existing comments, licenses, and
+2. Preserve the adaptations documented in `SKILLS.md`, user edits, existing comments, licenses, and
    attribution. Do not replace whole folders with upstream copies. Follow project rules for Git,
    package commands, browser/server startup, and tool permissions.
 3. If upstream changes conflict with intended local behavior, state the concrete choice and ask only

@@ -64,7 +64,7 @@ Each **step** ends on a **completion criterion**: make it _checkable_ (can the a
 
 Add a script when an operation is deterministic, would otherwise be regenerated every run, or needs explicit error handling – it saves tokens and removes variance.
 
-Do not add per-skill `README.md` files. Keep human-facing catalogue text in the repo-root `05-INSTRUCTIONS-AND-SKILLS.md`; keep agent-facing behavior in `SKILL.md` and just-in-time support files.
+Do not add per-skill `README.md` files. Keep human-facing catalogue text in the repo-root `SKILLS.md`; keep agent-facing behavior in `SKILL.md` and just-in-time support files.
 
 ### 4. Write the description
 
