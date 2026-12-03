@@ -1,6 +1,6 @@
 # Git Style Guide
 
-Last updated on 2026-11-28.
+Last updated on 2026-12-03.
 
 This document contains guidelines for Git usage.
 
@@ -35,6 +35,7 @@ This document contains guidelines for Git usage.
 - commit message description can be used to include details
 - atomic but reasonable commits
 - pull requests
+  - pass the review council before the branch's first push
   - start as a **draft**, mark ready for review when the work is done
   - the description names the issue it closes (`Closes #1234`) and states the problem and its solution in one or two sentences
   - while a draft, amend or fix up corrections into the commit they belong to and push with `--force-with-lease`

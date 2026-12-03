@@ -44,6 +44,7 @@ Branch names, the commit format and the commit types are in the [Git style guide
 
 - **Draft first:** a pull request starts as a draft and is marked ready for review when its author considers it done. The description names the issue it closes (`Closes #1234`) and states in one or two sentences the problem and how it is solved – no list of touched files or tests.
 - **Draft or ready:** the moment a pull request leaves draft decides how a correction is committed. While it is a draft, a correction is amended or fixed up into the commit it belongs to and pushed with `--force-with-lease`. Once it is ready for review, nothing is amended or fixed up any more: review findings get new commits, so the reviewer can continue from the last commit they saw. Rebasing onto the target branch stays fine when the pull request conflicts with it.
+- **Council before the first push:** a branch passes the review council (the [`review-council`](.agents/skills/review-council/SKILL.md) skill) before it is pushed for the first time – on every path, not only through `issue-to-pr`.
 - **Review:** a person reviews, approves and merges. Agent reviews prepare that review, they never replace it.
 
 The same rules are in the [Git style guide](style-guide/style-guide.git.md).
