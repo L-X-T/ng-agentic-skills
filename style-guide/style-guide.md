@@ -1,6 +1,6 @@
 # Angular Coding Style Guide
 
-Version 2.1.0, last updated on 2026-09-07.
+Version 2.2.0, last updated on 2026-11-30.
 
 This document contains a general style guide for Angular projects.
 

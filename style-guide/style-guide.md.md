@@ -1,6 +1,6 @@
 # Markdown Style Guide
 
-Last updated on 2026-07-10.
+Last updated on 2026-11-30.
 
 This document contains guidelines for Markdown files (`.md` / `.mdx`).
 
@@ -11,6 +11,7 @@ This document contains guidelines for Markdown files (`.md` / `.mdx`).
 - use [**Prettier**](https://prettier.io/)
 - use ATX headings (`#`); exactly one `#` H1 per file
 - fence code blocks and tag the opening fence with a language (e.g. `ts`, `bash`, `html`)
+- update the `Last updated on` stamp whenever a rule changes; formatting-only edits do not count
 
 ### Should do
 

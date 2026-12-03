@@ -1,6 +1,6 @@
 # TypeScript Style Guide
 
-Last updated on 2026-09-07.
+Last updated on 2026-11-30.
 
 This document contains guidelines for _Angular_ TypeScript files.
 
@@ -20,12 +20,16 @@ This document contains guidelines for _Angular_ TypeScript files.
   - use ESLint on save hook
 - use descriptive and meaningful names for all symbols
   - boolean fields always start with `is`, `has`, `show` or alike (e.g. `isLoading` or `hasChanges()`)
+    - exception: state that mirrors a ControlValueAccessor or native attribute keeps its name (`checked`, `disabled`, `selected`)
     - exception: public component **inputs** are bare adjectives or feature nouns (`bordered`, `loading`, `multiSelection`), with `hide*` / `show*` only for visibility toggles; component **outputs** are past-tense events (`blurred`, `filesChanged`)
       - two-way pairs follow Angular's `<name>Change` convention instead (`nodes` + `nodesChange`, as `model()` generates), so `[(nodes)]` binds
   - event functions start with `on` (e.g., `onSave()`)
 - refactor symbol names if necessary (e.g., due to requirements changes)
-- annotate public/protected APIs, function parameters, and non-obvious return values (also `void`)
-  - prefer type inference for obvious locals and simple initializers (e.g. `const x = 1`)
+- give boolean inputs `{ transform: booleanAttribute }` and numeric inputs `{ transform: numberAttribute }` so they accept plain attributes (`searchable`, `rows="3"`)
+- add an explicit return type to every function declaration, method, and otherwise untyped function expression, including `void`; `@typescript-eslint/explicit-function-return-type` enforces this as an error
+  - with the configured defaults, constructors and setters are exempt, as are contextually typed function expressions and callbacks, functions that immediately return another function, and concise arrows that directly return an `as const` value
+- annotate parameters that form public or protected APIs; let contextual typing infer callback parameters
+- prefer type inference for obvious locals and simple initializers (e.g. `const x = 1`)
 - prefer `Type[]` over `Array<Type>` for array types
 - always use curly braces `{}` for control flow statements
 - clean up debug code before committing (e.g., no console.log, temporarily disabled in ESLint for debugging)
@@ -39,6 +43,7 @@ This document contains guidelines for _Angular_ TypeScript files.
 - keep constructors and lifecycle hooks simple and clean (basically only call methods, except one-liners)
   - avoid lifecycle hooks in the first place
   - for DOM work after render, prefer `afterNextRender()` / `afterRenderEffect()` over `ngAfterViewInit`
+- use strict equality (`===` / `!==`) instead of loose equality (`==` / `!=`)
 
 ### Should do
 
@@ -68,8 +73,7 @@ This document contains guidelines for _Angular_ TypeScript files.
 - place fields and methods next to each other if they belong together
   - no alphabetic order, no order by access modifier
 - prefer easily understandable code over performance (except for performance-critical code)
-- use strict equality (`===` / `!==`) instead of loose equality (`==` / `!=`)
-- sort imports (group and sort named imports alphabetically)
+- sort the named imports inside each import statement alphabetically (ESLint `sort-imports` with `ignoreDeclarationSort`); the order and grouping of the import statements themselves is not enforced
 - prefer short functions (no spaghetti code)
 - avoid variable shadowing
 - declare one variable per statement
@@ -83,7 +87,7 @@ This document contains guidelines for _Angular_ TypeScript files.
   - use `structuredClone()` or a well-maintained package such as `klona` for deep copies
 - rely on the default `OnPush` change detection in Angular v22+; do not set it explicitly or opt a component into `Eager`
 - use `Standalone Components` over `Modules`
-  - do not set `standalone: true` inside Angular decorators, it is the default in Angular v20+
+  - do not set `standalone: true` inside Angular decorators, it is the default in Angular v19+
 - use the Signals API for state management (`signal()`, `computed()`, `effect()`)
 - use signal inputs (`input()`, `input.required()`), models (`model()`), outputs (`output()`), and queries (`viewChild()`) over decorators (`@Input()`, `@Output()`, `@ViewChild()`)
 - prefer Signal Forms (stable in v22) for production form work (`form()`, schema-based validators, field state)
@@ -96,7 +100,12 @@ This document contains guidelines for _Angular_ TypeScript files.
   - prefer the `AsyncPipe`; when subscribing manually, use `takeUntilDestroyed()` (in a field initializer/constructor, else pass `DestroyRef`)
   - avoid nested subscriptions (e.g. use `switchMap`)
 - assume a zoneless app: never import `zone.js`; rely on signals for reactivity (zoneless is the default in Angular v22+)
-- prefer default `ViewEncapsulation` (`Emulated`)
+- prefer the default `ViewEncapsulation` (`Emulated`); use `None` only when a component must style content outside its own template (third-party DOM, projected content, overlays) – then prefix its classes with the project-specific prefix, see the [SCSS guide](style-guide.scss.md)
+- treat router state as reactive: `isActive()` from `@angular/router` returns a `Signal<boolean>` and `Router.lastSuccessfulNavigation` is a signal, so a `computed` that reads them re-evaluates after every navigation on its own; never add `toSignal(router.events.pipe(filter(NavigationEnd)))` just to retrigger a computed
+- when a component needs state a feature service already holds, expose it there as `readonly` and read it – no per-component duplicate
+- keep component-specific types, constants and helpers in the component's directory, separate from the component or service file
+  - for one file per category, use `<component>.types.ts`, `<component>.constants.ts` or `<component>.helper.ts`
+  - when a category needs multiple files, create a `types/`, `constants/` or `helpers/` subdirectory and give each file a specific name (e.g. `types/dropdown-option.ts`) rather than a generic name such as `types.ts`
 - prefer `inject()` over constructor dependency injection
   - group all `inject()` calls at the top of the class
 - prefer the `@Service()` decorator (new in v22) for new singleton services
@@ -109,7 +118,7 @@ This document contains guidelines for _Angular_ TypeScript files.
   - display-only strings (labels, titles, placeholders) may default to `''` and fall back with `||`
 - prefer `?: Type` shorthand over `:Type | undefined`
 - use `Partial<Type>` only for genuinely partial data (e.g. a patch); do not make required fields optional just to initialize an object with `{}`
-- use `!` with caution and only if you are sure that the value can never be `null` or `undefined` (e.g. required `@Inputs`, `viewChild()`)
+- use `!` with caution and only if you are sure that the value can never be `null` or `undefined` (prefer `input.required()` and `viewChild.required()` over `!` where the value is guaranteed)
 - use `input.required<Type>()` for required inputs
 - use the `host` object in `@Component` or `@Directive` instead of `@HostBinding` and `@HostListener`
 - use variable `as` Type for type castings instead of `<Type>variable`
@@ -130,7 +139,7 @@ This document contains guidelines for _Angular_ TypeScript files.
 - if using signal-based data binding (signal inputs, outputs and queries) already
   - avoid ALL lifecycle hooks
 - don't put leading `I` for interfaces
-- don't prefix private/protected members with `_`
+- don't prefix private/protected members with `_`; name the state instead, e.g. `private readonly bannerState = signal(...)` next to `readonly banners = this.bannerState.asReadonly()`
 
 ## Resources
 

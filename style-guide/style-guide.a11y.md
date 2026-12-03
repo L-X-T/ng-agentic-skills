@@ -1,8 +1,8 @@
 # Accessibility (a11y) Style Guide
 
-Last updated on 2026-06-06.
+Last updated on 2026-11-30.
 
-This document contains accessibility guidelines for _Angular_ apps. Target: **WCAG 2.x AA** with **zero AXE violations**.
+This document contains accessibility guidelines for _Angular_ apps. Target: **WCAG 2.2 AA** with **zero AXE violations**.
 
 ## Do
 
@@ -13,6 +13,7 @@ This document contains accessibility guidelines for _Angular_ apps. Target: **WC
 - every form control has a programmatic label (`<label for>`, `aria-label`, or `aria-labelledby`)
 - every image has `alt` (empty `alt=""` for decorative)
 - all interactive elements are keyboard-reachable and operable, with a visible focus indicator
+- every focusable element inside a flyout, overlay or menu reacts to the same keys as the regular items (Escape closes and restores focus to the trigger, arrow keys move) – including elements a shared directive does not sit on, such as a flyout's parent header link; test each focusable variant
 - text contrast ≥ 4.5:1 (≥ 3:1 for large text and UI components)
 - never convey meaning by color alone
 
@@ -36,7 +37,7 @@ This document contains accessibility guidelines for _Angular_ apps. Target: **WC
 
 ## Resources
 
-- [WCAG Quick Reference](https://www.w3.org/WAI/WCAG21/quickref/)
+- [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
 - [ARIA Authoring Practices (APG)](https://www.w3.org/WAI/ARIA/apg/)
 - [Angular accessibility guide](https://angular.dev/best-practices/a11y)
 - [Angular CDK a11y](https://material.angular.dev/cdk/a11y/overview)

@@ -32,6 +32,7 @@ This document contains guidelines for Git usage.
   - **revert**: Reverts a previous commit
   - **style**: Formatting/whitespace only, no behavior change (not CSS)
   - **test**: Adding missing tests or correcting existing tests
+- commits with breaking changes must use an exclamation mark (`!`) after the scope and a `BREAKING CHANGE:` line in the body, so consumers can spot them in the history: `type(scope)!: short description`
 - commit message description can be used to include details
 - atomic but reasonable commits
 - pull requests
