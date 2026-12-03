@@ -91,19 +91,6 @@
     "upstreamPath": "skills/test-driven-development/SKILL.md"
   },
   {
-    "skill": "unslop",
-    "origin": "https://github.com/cursor/plugins",
-    "license": "not declared upstream (cursor/plugins publishes no LICENSE file as of 2026-09-07); attribution kept in SKILL.md metadata",
-    "upstreamRevision": "71ed0d1076fec562c1b74ee353121a8d00f75382",
-    "revisionNote": "Reviewed upstream baseline on 2026-09-08; original vendoring revision remains unknown. Adopted the removal of adding-soul guidance and retired rules plus new rules 32 and 33; retained local typography rules, scoped model invocation, and stable rule IDs.",
-    "localSha256": "31432fb42fa908cdec933a9a005ec15ba2826fdef35770679c025d82969c121d",
-    "lastInspection": "2026-09-08",
-    "validation": "2026-09-08: complete-folder upstream comparison and manual instruction review. Fresh-session behavioral evaluations were not run. See SKILL-MAINTENANCE.md.",
-    "dependencies": "Inspect linked references/scripts and detect project packages before use.",
-    "adaptations": "See 05-INSTRUCTIONS-AND-SKILLS.md local adaptations.",
-    "upstreamPath": "pstack/skills/unslop/SKILL.md"
-  },
-  {
     "skill": "implement-plan",
     "origin": "https://github.com/obra/superpowers",
     "license": "MIT (obra/superpowers LICENSE, vendored as references/LICENSE.txt)",

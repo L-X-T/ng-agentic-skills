@@ -116,7 +116,6 @@ selective adoption decisions. No global skills or installed plugins were changed
 | diagnosing-bugs         | Redacted commands and evidence; human-in-the-loop scripts capture observations instead of credentials. Existing script retained.                             |
 | spartan                 | Chart catalogue entry and TanStack dependency guidance.                                                                                                      |
 | test-driven-development | New test-quality reference, adapted to typed scenario fixtures and local evaluation guidance. Existing characterization rules and mocking examples retained. |
-| unslop                  | Removed adding-soul guidance and retired rules; added mannered-prose and over-compression rules. Local typography and invocation retained.                   |
 | grill-me                | Intentionally retained one-question-at-a-time interviews instead of upstream round-based questioning.                                                        |
 | implement-plan          | No upstream skill content change at the recorded revision.                                                                                                   |
 | ng-verify-feature       | The complete upstream dogfood folder matches the recorded revision despite repository HEAD advancing.                                                        |
@@ -128,7 +127,7 @@ omits credentials; TDD expectations do not reuse production helpers; and prose e
 meaning and the local typography rules. These were instruction reviews, not fresh-session runs.
 
 All eight vendored license files match upstream blobs; Angular's license remains declared in its
-entrypoint, and unslop retains its existing attribution without a published upstream license.
+entrypoint.
 No upstream executable scripts were adopted or run during the refresh; only the local digest checker ran. The new test-quality examples
 were reviewed as documentation, not compiled as an Angular feature. Fresh-host routing and behavioral
 evaluations of the changed skills remain untested.

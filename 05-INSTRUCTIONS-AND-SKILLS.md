@@ -77,6 +77,8 @@ issue to a merged pull request:
   one standing thread until they are merged: it rebases on a conflict, prepares fixes for failed
   checks and drafts the replies to reviewer comments.
 
+[![How the three workflow skills hand over to each other – and where you decide](https://agentic-software.io/assets/guide/workflow-skills.png)](https://agentic-software.io/agentic#agent-instructions-and-workflows)
+
 Chapter 7 explains how much of such a procedure may run without you.
 
 Work through [Lab 05b – Agent Skills](https://github.com/L-X-T/ng-agentic/blob/instructions-skills/labs/05b-skills.html) to try a few skills on your own project
@@ -104,9 +106,9 @@ A skill may call a script. It should not regenerate that script on every run or 
 
 The [skills blog post](https://www.angulararchitects.io/blog/ae-skills-for-angular/) covers
 29 skills: 10 third-party (including `unslop`, `implement-plan` and `ng-verify-feature`) and
-19 custom. This catalogue also includes `update-skills`, `frontend-design` and the four delivery
-skills `ng-app-generator`, `issue-to-pr`, `review-council` and `pr-babysitter`, bringing it to
-35 skills: 11 third-party and 24 custom. The post also mentions `angular-new-app` as intentionally
+19 custom. This catalogue no longer ships `unslop` and adds `update-skills`, `frontend-design` and
+the four delivery skills `ng-app-generator`, `issue-to-pr`, `review-council` and `pr-babysitter`,
+bringing it to 34 skills: 10 third-party and 24 custom. The post also mentions `angular-new-app` as intentionally
 unadopted – `ng-app-generator` now takes that place – and two private bookkeeping skills outside
 this Angular catalogue.
 
@@ -170,7 +172,6 @@ Copied or adapted from public sources; the origin column records where each skil
 | [ng-verify-feature](.agents/skills/ng-verify-feature/SKILL.md)             | Verifies a running Angular feature against acceptance criteria in Chrome, reporting coverage and reproduction evidence.                                                 | [`vercel-labs/agent-browser`](https://github.com/vercel-labs/agent-browser) (adapted from `dogfood`) |
 | [spartan](.agents/skills/spartan/SKILL.md)                                 | Adds, composes, styles, and debugs spartan/ui components across **Brain (headless) and Helm (styled)** via the `@spartan-ng/cli` generators and MCP tools.              | [`spartan-ng/spartan`](https://github.com/spartan-ng/spartan)                                        |
 | [test-driven-development](.agents/skills/test-driven-development/SKILL.md) | Enforces **red-green-refactor discipline** – no production code without a failing test you watched fail – delegating test mechanics to ng-testing and create-e2e-tests. | [`obra/superpowers`](https://github.com/obra/superpowers) (adapted)                                  |
-| [unslop](.agents/skills/unslop/SKILL.md)                                   | Edits prose to **cut AI-writing tells**, mannered language, and over-compression while preserving meaning and improving clarity.                                        | [`cursor/plugins`](https://github.com/cursor/plugins) (adapted)                                      |
 
 ### Local adaptations
 
@@ -194,7 +195,6 @@ the bullets below hold the behavioral details to preserve when re-syncing with u
 | ng-verify-feature       | adapted from `dogfood`           | see bullet                                                                                                                                            |
 | spartan                 | normalized only                  | exact copy apart from layout and pnpm commands (`pnpm exec nx g`, `pnpm add`); `user-invocable: false` upstream, so it triggers implicitly            |
 | test-driven-development | adapted                          | see bullet                                                                                                                                            |
-| unslop                  | adapted                          | see bullet                                                                                                                                            |
 
 Behavioral adaptations:
 
@@ -222,10 +222,6 @@ Behavioral adaptations:
   separate. The new `writing-good-tests.md` reference adds test-quality guidance; the older mocking
   examples remain available. Fixtures match the real typed contract and the exercised scenario;
   optional fields are not added speculatively.
-- **unslop** – pattern 13 preserves the spaced en dash ( – ), pattern 17 leaves heading case to the
-  project's Markdown guide instead of forcing sentence case, and pattern 18 keeps intentional
-  emojis, including podium markers. Em dashes remain banned. The skill is model-invocable for
-  prose tasks; the description replaces upstream's unscoped trigger.
 
 The content corrections in the table are kept deliberately ahead of upstream: Tailwind must be
 detected, not assumed, and e2e specs go through create-e2e-tests once a runner is configured, so
